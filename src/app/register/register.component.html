@@ -1,0 +1,68 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100 px-4">
+  <mat-card class="w-full max-w-md p-6 shadow-2xl rounded-xl">
+    <h2 class="text-2xl font-bold text-center mb-6">Registration</h2>
+
+    <form [formGroup]="regFrm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <!-- Full Name -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullName" class="text-sm h-8" />
+        <mat-hint *ngIf="showError('fullName')" class="mat-hint error-hint" align="start">{{ getErrorMessage('fullName') }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Username -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" class="text-sm h-8" />
+        <mat-hint *ngIf="showError('username')" class="mat-hint error-hint">{{ getErrorMessage('username') }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" class="text-sm h-8" />
+        <mat-hint *ngIf="showError('password')" class="mat-hint error-hint">{{ getErrorMessage('password') }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Mobile -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Mobile Number</mat-label>
+        <input matInput type="tel" formControlName="mobile" class="text-sm h-8" />
+        <mat-hint *ngIf="showError('mobile')" class="mat-hint error-hint">{{ getErrorMessage('mobile') }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" class="text-sm h-8" />
+        <mat-hint *ngIf="showError('email')" class="mat-hint error-hint">{{ getErrorMessage('email') }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Gender -->
+      <div class="text-sm font-medium text-gray-600">Gender</div>
+      <mat-radio-group formControlName="gender" class="flex space-x-4 mb-2">
+        <mat-radio-button value="male">Male</mat-radio-button>
+        <mat-radio-button value="female">Female</mat-radio-button>
+        <mat-radio-button value="other">Other</mat-radio-button>
+      </mat-radio-group>
+      <div *ngIf="showError('gender')" class="mat-hint error-hint">{{ getErrorMessage('gender') }}</div>
+
+      <!-- Date of Birth -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dob" class="text-sm h-8" />
+        <mat-datepicker-toggle matSuffix [for]="picker" />
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-hint *ngIf="showError('dob')" class="mat-hint error-hint">{{ getErrorMessage('dob') }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Submit -->
+      <button mat-raised-button color="primary" class="w-full text-sm py-2" type="submit">
+        Register
+      </button>
+      <button mat-raised-button color="primary" class="w-full text-sm py-2" type="button" (click)="goToLogin()">
+        Login
+      </button>
+    </form>
+  </mat-card>
+</div>

@@ -1,0 +1,20 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <mat-card class="w-full max-w-md p-6 shadow-xl">
+    <h2 class="text-2xl font-semibold text-center mb-6">Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" placeholder="Enter username"/>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Enter password"/>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="w-full" type="button" (click)="takeToDashboard()">Login</button>
+      <button mat-raised-button color="primary" class="w-full" type="button" (click)="goToSignUp()">Register</button>
+    </form>
+  </mat-card>
+</div>

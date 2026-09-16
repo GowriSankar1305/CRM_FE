@@ -1,0 +1,10 @@
+<app-header></app-header>
+<mat-toolbar color="background">
+    <span class="example-spacer"></span>
+    <button mat-flat-button style="color: white;background-color:#556cef;" (click)="goToCreateAccount()">
+        <mat-icon>add</mat-icon>
+        Create Account
+    </button>
+</mat-toolbar>
+<app-create-account *ngIf="showCreateAccountComponent" (childData)="onDataReceived($event)"></app-create-account>
+<app-account-list *ngIf="showAccountList"></app-account-list>

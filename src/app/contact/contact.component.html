@@ -1,0 +1,10 @@
+<app-header></app-header>
+<mat-toolbar color="background">
+    <span class="example-spacer"></span>
+   <button mat-flat-button style="color: white;background-color:#556cef;" (click)="goToCreateContact()">
+        <mat-icon>add</mat-icon>
+        Create Contact
+    </button>
+</mat-toolbar>
+<app-create-contact *ngIf="showCreateContactComponent" (childData)="onDataReceived($event)"></app-create-contact>
+<app-contact-list *ngIf="showContactList"></app-contact-list>

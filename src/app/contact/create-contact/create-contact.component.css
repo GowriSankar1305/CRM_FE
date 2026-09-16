@@ -1,0 +1,7 @@
+.full-width {
+    width: 100%;
+}
+.strong-shadow    {
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+    transition: box-shadow 0.3s ease-in-out;
+}
