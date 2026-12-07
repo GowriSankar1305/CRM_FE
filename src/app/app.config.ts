@@ -3,8 +3,11 @@ import { provideRouter } from '@angular/router';
 import {provideAnimations} from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
 import { MatNativeDateModule } from '@angular/material/core';
+import { provideHttpClient } from '@angular/common/http';
+import { MatDialogModule } from '@angular/material/dialog';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }),
-     provideRouter(routes),provideAnimations(),importProvidersFrom(MatNativeDateModule)]
+     provideRouter(routes),provideAnimations(),provideHttpClient(),
+     importProvidersFrom(MatNativeDateModule, MatDialogModule)]
 };
